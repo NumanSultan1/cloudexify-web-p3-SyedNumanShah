@@ -1,58 +1,214 @@
-# Dental Clinic Landing Page
+# Imtiaz Dental Care Clinic
 
-A static landing page prototype for a dental clinic built with HTML5, CSS3, Bootstrap 5, and vanilla JavaScript.
+A premium static dental clinic landing page designed for a modern healthcare brand, built with HTML5, CSS3, Bootstrap 5, and vanilla JavaScript.
 
-## Visual track selected
+This project is deployed on Vercel here:
 
-Clinic White
+https://cloudexify-web-p3-syed-numan-shah.vercel.app
 
-## Signature feature selected
+## Overview
 
-Appointment booking modal with client-side validation and success state.
+This website is a polished, patient-focused dental clinic homepage that includes:
 
-## Project structure
+- Hero section with a premium modern look
+- Services section
+- About/clinic overview
+- Doctor profile section
+- Before/after smile transformation gallery
+- Testimonials
+- Pricing cards
+- FAQ accordion
+- Contact section with clinic information and embedded Google Map
+- Appointment booking modal with client-side validation
 
-- `index.html`
-- `css/style.css`
+The project keeps the original design and style intact while making the content easy to update through a centralized configuration file.
+
+## Tech Stack
+
+- HTML5
+- CSS3
+- Bootstrap 5
+- Vanilla JavaScript
+- Static hosting on Vercel
+
+No React, no backend, no database, and no CMS are required.
+
+## Project Structure
+
+```text
+cloudexify-web-p3/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── content.js
+│   ├── script.js
+│   ├── storage.js
+│   └── editor.js
+├── assets/
+│   └── images/
+│       ├── doctor.jpg
+│       ├── doctor.svg
+│       ├── hero.jpg
+│       ├── hero.svg
+│       └── gallery/
+│           ├── case-1-before.jpeg
+│           ├── case-1-after.jpeg
+│           ├── case-2-before.jpeg
+│           ├── case-2-after.jpeg
+│           ├── case-3-before.jpeg
+│           ├── case-3-after.jpeg
+│           └── fallback-case.svg
+├── editor.html
+├── README.md
+└── .gitignore
+```
+
+## Centralized Content System
+
+The website content is defined in a single file:
+
 - `js/content.js`
-- `js/script.js`
-- `assets/images/`
-- `assets/images/gallery/`
 
-## How to Customize the Website
+This file contains the content used by the public website, including:
 
-All editable website content is now centralized in `js/content.js`.
+- clinic name and branding
+- doctor profile
+- hero text
+- services
+- gallery entries
+- pricing
+- testimonials
+- FAQ
+- contact details
+- Google Map embed URL
+- social links
 
-1. Change clinic information: open `js/content.js` and edit the `clinic` object.
-2. Change doctor information: edit the `doctor` object in `js/content.js`.
-3. Change prices: edit the `pricing` array in `js/content.js` and update the values in PKR.
-4. Change services: edit the `services` array in `js/content.js`.
-5. Change testimonials: edit the `testimonials` array in `js/content.js`.
-6. Change FAQ: edit the `faq` array in `js/content.js`.
-7. Replace the doctor image: place a new file at `assets/images/doctor.svg` or keep the same filename and update the path in `doctor.image` if needed.
-8. Replace gallery images: place files in `assets/images/gallery/` and update the matching entries in `gallery`.
-9. Replace the hero image: update `hero.image` in `js/content.js` to a local file such as `assets/images/hero.svg`.
-10. Change social media links: edit the `socialLinks` array inside the `clinic` object.
-11. Change the Google Maps location: update `clinic.mapEmbedUrl` in `js/content.js`.
-12. Change PKR prices: edit the `price` value in each object inside the `pricing` array.
+This means you do not need to hunt through hundreds of lines of HTML to update text.
 
-### Important notes
+## How to Customize Content
 
-- Keep the same filenames if you only want to swap the image file.
-- The website reads relative local paths, so no HTML editing is required for image updates.
-- All pricing is intentionally displayed in PKR.
-- The hero, doctor, and gallery images all use local relative paths.
+Open `js/content.js` and edit the relevant object/array.
 
-## Local preview
+### 1. Clinic information
+Edit the `clinic` object:
 
-Open the project in a browser or run a local static server from the project root:
+```js
+clinic: {
+  name: 'Imtiaz Dental Care Clinic',
+  tagline: 'Dental Clinic',
+  phone: '+923023714441',
+  email: 'beastbro935@gmail.com',
+  address: 'Adda, Swat Deolai, 19070',
+  city: 'Swat',
+  hours: {
+    weekdays: 'Saturday to Thursday: 9:00 AM to 8:00 PM',
+    saturday: 'Saturday to Thursday: 9:00 AM to 8:00 PM'
+  },
+  mapEmbedUrl: 'https://www.google.com/maps?q=Adda%20Swat%20Deolai%2019070&z=14&output=embed'
+}
+```
+
+### 2. Doctor profile
+Edit the `doctor` object:
+
+```js
+doctor: {
+  name: 'Dr. Imtiaz Ali',
+  credentials: 'BDS · Cosmetic & Restorative Dentistry',
+  description: 'Dr. Imtiaz Ali focuses on modern, minimally invasive care that balances aesthetics, comfort, and durability.',
+  image: 'assets/images/doctor.jpg'
+}
+```
+
+### 3. Gallery images
+The gallery uses before/after pairs:
+
+```js
+gallery: [
+  {
+    beforeImage: 'assets/images/gallery/case-1-after.jpeg',
+    afterImage: 'assets/images/gallery/case-1-before.jpeg'
+  }
+]
+```
+
+Important: keep the same filenames if you want to replace the images with your own local files.
+
+### 4. Pricing
+Edit the `pricing` array to change package names and prices.
+
+```js
+pricing: [
+  {
+    name: 'Basic',
+    price: 5000,
+    currency: 'PKR',
+    period: '/visit'
+  }
+]
+```
+
+### 5. Add or edit social links
+Update the `socialLinks` array inside `clinic`.
+
+## Local Images
+
+The website is designed to use local assets rather than remote Unsplash or CDN-based image files.
+
+If you want to replace a company image, simply replace the file in the same location with the same filename, for example:
+
+- `assets/images/doctor.jpg`
+- `assets/images/gallery/case-1-before.jpeg`
+- `assets/images/gallery/case-1-after.jpeg`
+
+This keeps the site easy to maintain without editing HTML or JavaScript for image swaps.
+
+## Browser-Based Editor
+
+A simple browser editor is also included:
+
+- `editor.html`
+
+This editor lets you update content in the browser and save it locally in the browser storage.
+
+You can open it directly in a browser for quick editing.
+
+## Live Preview
+
+The site is deployed on Vercel and can be viewed here:
+
+https://cloudexify-web-p3-syed-numan-shah.vercel.app
+
+## Run Locally
+
+From the project root, run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit:
+Then open:
 
 ```text
 http://localhost:8000
 ```
+
+## Notes
+
+- The site is fully static and does not require a backend.
+- The design was intentionally preserved while improving customizability.
+- The system is optimized for easy content editing without touching the page layout.
+- Map URLs should use a valid Google Maps embed format to render correctly in an iframe.
+
+## License
+
+This project is for private website use and customization.
+
+## Contact
+
+Clinic: Imtiaz Dental Care Clinic
+Phone: +923023714441
+Email: beastbro935@gmail.com
+Address: Adda, Swat Deolai, 19070
+
