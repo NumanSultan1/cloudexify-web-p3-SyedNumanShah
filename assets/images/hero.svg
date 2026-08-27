@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Dental clinic hero</title>
+  <desc id="desc">Abstract medical dental background with clean blue tones and a dental chair silhouette.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#dfefff"/>
+      <stop offset="50%" stop-color="#a8d1ff"/>
+      <stop offset="100%" stop-color="#6caef1"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ebf6ff" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="900" fill="url(#bg)"/>
+  <circle cx="1160" cy="150" r="130" fill="#ffffff" opacity="0.16"/>
+  <circle cx="280" cy="200" r="180" fill="#ffffff" opacity="0.12"/>
+  <g transform="translate(260 170)">
+    <rect x="0" y="0" width="880" height="560" rx="42" fill="url(#panel)"/>
+    <rect x="140" y="120" width="610" height="330" rx="28" fill="#eff7ff" stroke="#cfe5ff" stroke-width="5"/>
+    <path d="M245 350c50-120 110-180 210-180s160 60 210 180" fill="none" stroke="#2a7ed8" stroke-width="20" stroke-linecap="round"/>
+    <path d="M180 335h280m80 0h280" stroke="#6caef1" stroke-width="26" stroke-linecap="round"/>
+    <path d="M330 155l80 60 80-60m0 0v90m-160 0v-90m160 90v-90" fill="none" stroke="#0f5ea8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="260" y="390" width="370" height="26" rx="13" fill="#0f5ea8" opacity="0.8"/>
+    <rect x="495" y="130" width="70" height="180" rx="35" fill="#0f5ea8" opacity="0.18"/>
+    <rect x="190" y="150" width="110" height="18" rx="9" fill="#0f5ea8" opacity="0.26"/>
+    <rect x="590" y="150" width="110" height="18" rx="9" fill="#0f5ea8" opacity="0.26"/>
+  </g>
+</svg>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>White Pearl Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+      :root {
+        --primary: #0d6efd;
+        --primary-deep: #0a3fae;
+        --ink: #122437;
+        --muted: #5f7387;
+        --soft: #edf4fb;
+        --line: rgba(18, 36, 55, 0.08);
+        --panel-bg: rgba(255, 255, 255, 0.82);
+        --shadow: 0 20px 48px rgba(15, 39, 58, 0.08);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(180deg, #f4f8ff 0%, #edf5fb 100%);
+        color: var(--ink);
+      }
+
+      .editor-shell {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 32px 16px 80px;
+      }
+
+      .editor-topbar {
+        background: rgba(10, 31, 49, 0.92);
+        color: white;
+        border-radius: 24px;
+        padding: 1rem 1.4rem;
+        box-shadow: var(--shadow);
+      }
+
+      .brand-area {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #8ed0ff, #0d6efd 60%, #07276a);
+        color: white;
+        font-size: 1.5rem;
+      }
+
+      .brand-name {
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-tag {
+        opacity: 0.72;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .editor-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: flex-end;
+      }
+
+      .editor-body {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .side-panel {
+        background: var(--panel-bg);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 18px 14px;
+        align-self: start;
+        position: sticky;
+        top: 18px;
+      }
+
+      .nav-pills .nav-link {
+        border-radius: 12px;
+        color: var(--ink);
+        font-weight: 600;
+        text-align: left;
+        padding: 0.8rem 0.9rem;
+      }
+
+      .nav-pills .nav-link.active {
+        background: rgba(13, 110, 253, 0.08);
+        color: var(--primary-deep);
+      }
+
+      .content-panel {
+        background: var(--panel-bg);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+
+      .tab-pane {
+        display: none;
+      }
+
+      .tab-pane.active {
+        display: block;
+      }
+
+      .section-title {
+        margin-bottom: 1.25rem;
+        font-size: 1.8rem;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+
+      .editor-card {
+        background: rgba(255,255,255,0.9);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1rem 1rem 1.1rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .form-control,
+      .form-select,
+      textarea {
+        border-radius: 12px;
+        border: 1px solid rgba(18,36,55,0.12);
+        padding: 0.72rem 0.9rem;
+      }
+
+      .form-control:focus,
+      .form-select:focus,
+      textarea:focus {
+        border-color: rgba(13,110,253,0.38);
+        box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.08);
+      }
+
+      .editor-image-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255,255,255,0.92);
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .editor-image-preview-wrap {
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        margin-bottom: 0.9rem;
+        background: #eef5ff;
+      }
+
+      .editor-image-preview-wrap img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .editor-image-actions,
+      .editor-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .btn {
+        border-radius: 999px;
+        padding: 0.76rem 1.3rem;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), #55b5ff);
+        border: none;
+      }
+
+      .btn-outline-primary {
+        border-color: rgba(13,110,253,0.25);
+      }
+
+      .btn-outline-danger {
+        border-color: rgba(220, 53, 69, 0.28);
+      }
+
+      .preview-block {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .preview-wrap {
+        width: 180px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #eff8ff;
+      }
+
+      .preview-wrap img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .editor-notice {
+        display: block;
+        margin-top: 1rem;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+
+      .editor-notice.success {
+        background: rgba(22,163,74,0.1);
+        border: 1px solid rgba(22,163,74,0.3);
+        color: #0f7a4d;
+      }
+
+      .editor-notice.error {
+        background: rgba(220, 53, 69, 0.08);
+        border: 1px solid rgba(220, 53, 69, 0.25);
+        color: #b3273e;
+      }
+
+      .storage-note {
+        background: rgba(13,110,253,0.06);
+        border: 1px solid rgba(13,110,253,0.12);
+        border-radius: 12px;
+        padding: 0.8rem 1rem;
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+
+      .helper-text {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 991.98px) {
+        .editor-body {
+          grid-template-columns: 1fr;
+        }
+
+        .side-panel {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="editor-shell">
+      <header class="editor-topbar d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div class="brand-area">
+          <span class="brand-mark"><i class="bi bi-plus-lg"></i></span>
+          <div>
+            <div class="brand-name">White Pearl Editor</div>
+            <div class="brand-tag">Clinic Content Dashboard</div>
+          </div>
+        </div>
+
+        <div class="editor-actions">
+          <button id="previewWebsite" type="button" class="btn btn-outline-light">Preview Website</button>
+          <button id="viewPublicWebsite" type="button" class="btn btn-light text-primary">View Public Website</button>
+          <button id="saveChanges" type="button" class="btn btn-primary">Save Changes</button>
+          <button id="resetDefaults" type="button" class="btn btn-outline-light">Reset to Default</button>
+        </div>
+      </header>
+
+      <div class="editor-body">
+        <aside class="side-panel">
+          <ul class="nav nav-pills flex-column gap-2" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-general" type="button">General</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-hero" type="button">Hero</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-doctor" type="button">Doctor</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-services" type="button">Services</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-gallery" type="button">Gallery</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-testimonials" type="button">Testimonials</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-pricing" type="button">Pricing</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-faq" type="button">FAQ</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-contact" type="button">Contact & Location</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-social" type="button">Social Links</button></li>
+          </ul>
+        </aside>
+
+        <main class="content-panel">
+          <div class="storage-note">
+            Changes are stored in this browser. To make these changes permanent for all visitors on the deployed website, a backend or CMS would be required.
+          </div>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-general">
+              <h2 class="section-title">General Information</h2>
+              <div class="editor-card">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicName">Clinic Name</label>
+                    <input id="clinicName" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicTagline">Tagline</label>
+                    <input id="clinicTagline" class="form-control" type="text" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="clinicDescription">Short Description</label>
+                    <textarea id="clinicDescription" class="form-control" rows="3"></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicPhone">Phone</label>
+                    <input id="clinicPhone" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicEmail">Email</label>
+                    <input id="clinicEmail" class="form-control" type="email" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-hero">
+              <h2 class="section-title">Hero</h2>
+              <div class="editor-card">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="heroTitle">Hero Headline</label>
+                    <input id="heroTitle" class="form-control" type="text" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="heroDescription">Hero Description</label>
+                    <textarea id="heroDescription" class="form-control" rows="4"></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="ctaPrimary">Primary CTA</label>
+                    <input id="ctaPrimary" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="ctaSecondary">Secondary CTA</label>
+                    <input id="ctaSecondary" class="form-control" type="text" />
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <label class="form-label">Hero Image</label>
+                  <div class="preview-block">
+                    <div class="preview-wrap">
+                      <img id="heroPreview" src="assets/images/hero.jpg" alt="Hero preview" />
+                    </div>
+                  </div>
+                  <div class="editor-card-actions mt-3">
+                    <label class="btn btn-outline-primary mb-0">
+                      Change Hero Image
+                      <input id="heroUpload" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                    </label>
+                    <button id="heroRemoveCustomImage" type="button" class="btn btn-outline-danger">Remove Custom Image</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-doctor">
+              <h2 class="section-title">Doctor Profile</h2>
+              <div class="editor-card">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="doctorName">Doctor Name</label>
+                    <input id="doctorName" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="doctorSpecialty">Specialty</label>
+                    <input id="doctorSpecialty" class="form-control" type="text" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="doctorBiography">Biography</label>
+                    <textarea id="doctorBiography" class="form-control" rows="4"></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="doctorQualifications">Qualifications</label>
+                    <input id="doctorQualifications" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="doctorExperience">Experience</label>
+                    <input id="doctorExperience" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="doctorCertifications">Certifications</label>
+                    <input id="doctorCertifications" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="doctorAwards">Awards</label>
+                    <input id="doctorAwards" class="form-control" type="text" />
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label class="form-label">Doctor Photo</label>
+                  <div class="preview-block">
+                    <div class="preview-wrap">
+                      <img id="doctorPreview" src="assets/images/doctor.jpg" alt="Doctor preview" />
+                    </div>
+                  </div>
+                  <div class="editor-card-actions mt-3">
+                    <label class="btn btn-outline-primary mb-0">
+                      Upload Doctor Photo
+                      <input id="doctorUpload" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                    </label>
+                    <button id="doctorResetPhoto" type="button" class="btn btn-outline-danger">Reset Doctor Photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-services">
+              <h2 class="section-title">Services</h2>
+              <div id="servicesEditorList"></div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-gallery">
+              <h2 class="section-title">Gallery</h2>
+              <div class="editor-card">
+                <div class="editor-actions justify-content-start mb-3">
+                  <button id="addGalleryButton" type="button" class="btn btn-primary">Add Gallery Image</button>
+                </div>
+                <div id="galleryList"></div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-testimonials">
+              <h2 class="section-title">Testimonials</h2>
+              <div id="testimonialsEditorList"></div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-pricing">
+              <h2 class="section-title">Pricing</h2>
+              <div id="pricingEditorList"></div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-faq">
+              <h2 class="section-title">FAQ</h2>
+              <div class="editor-card">
+                <div class="editor-actions justify-content-start mb-3">
+                  <button id="addFaqButton" type="button" class="btn btn-primary">Add FAQ</button>
+                </div>
+                <div id="faqEditorList"></div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-contact">
+              <h2 class="section-title">Contact & Location</h2>
+              <div class="editor-card">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="clinicAddress">Clinic Address</label>
+                    <input id="clinicAddress" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicCity">City</label>
+                    <input id="clinicCity" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicPhoneContact">Phone</label>
+                    <input id="clinicPhoneContact" class="form-control" type="text" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicEmailContact">Email</label>
+                    <input id="clinicEmailContact" class="form-control" type="email" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="clinicHours">Opening Hours</label>
+                    <input id="clinicHours" class="form-control" type="text" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="mapsEmbedUrl">Google Maps URL</label>
+                    <input id="mapsEmbedUrl" class="form-control" type="url" placeholder="https://www.google.com/maps?q=Seattle%20WA&z=12&output=embed" />
+                    <div class="helper-text mt-2">Paste a Google Maps link or embed URL. The system will convert supported URLs to a responsive embed when possible.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-social">
+              <h2 class="section-title">Social Links</h2>
+              <div class="editor-card">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="facebookUrl">Facebook</label>
+                    <input id="facebookUrl" class="form-control" type="url" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="instagramUrl">Instagram</label>
+                    <input id="instagramUrl" class="form-control" type="url" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="whatsappUrl">WhatsApp</label>
+                    <input id="whatsappUrl" class="form-control" type="url" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="linkedinUrl">LinkedIn</label>
+                    <input id="linkedinUrl" class="form-control" type="url" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="editorNotice" class="editor-notice success" hidden aria-live="polite"></div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/content.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/editor.js"></script>
+  </body>
+</html>

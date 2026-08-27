@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="White Pearl Dental Clinic offers professional family dentistry, cosmetic treatments, preventive care, and smile restoration in a modern, patient-first environment."
+    />
+    <title>White Pearl Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#home" aria-label="White Pearl Dental home">
+          <span class="brand-mark">
+            <i class="bi bi-plus-lg"></i>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" id="brandName">White Pearl</span>
+            <span class="brand-tag" id="brandTag">Dental Clinic</span>
+          </span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-center text-lg-start">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+          <button
+            type="button"
+            class="btn btn-primary btn-book"
+            data-bs-toggle="modal"
+            data-bs-target="#appointmentModal"
+          >
+            Book Appointment
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-inner">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <div class="hero-copy">
+                <span class="eyebrow" id="heroEyebrow">Precision dental care</span>
+                <h1 id="heroTitle">Smile. Reimagined.</h1>
+                <p id="heroDescription">
+                  Thoughtful dentistry designed for confident living, advanced aesthetic outcomes, and a calmer patient experience from first consultation to final reveal.
+                </p>
+                <div class="hero-actions d-flex flex-wrap gap-3">
+                  <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#appointmentModal" id="heroPrimaryButton">
+                    Book Appointment
+                  </button>
+                  <a href="#services" class="btn btn-outline-light btn-lg" id="heroSecondaryButton">Explore Care</a>
+                </div>
+                <ul class="hero-points list-unstyled d-flex flex-wrap gap-4 mt-4">
+                  <li><i class="bi bi-check-circle-fill"></i> Same-week visits</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Gentle treatment plans</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Transparent pricing</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="hero-scene" aria-hidden="true">
+                <div class="scene-glow scene-glow-one"></div>
+                <div class="scene-glow scene-glow-two"></div>
+                <div class="hero-visual">
+                  <div class="visual-orbit orbit-one"></div>
+                  <div class="visual-orbit orbit-two"></div>
+                  <div class="dental-object">
+                    <div class="tooth-surface"></div>
+                    <div class="tooth-core"></div>
+                    <div class="tooth-highlight"></div>
+                    <div class="tooth-shadow"></div>
+                  </div>
+                </div>
+
+                <div class="floating-panel panel-upper">
+                  <span>4.9/5</span>
+                  <small>Average rating</small>
+                </div>
+                <div class="floating-panel panel-lower">
+                  <span>Same Day</span>
+                  <small>Emergency care</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section-block">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="eyebrow eyebrow-muted">Our Services</span>
+            <h2>Comprehensive dental care tailored to your goals.</h2>
+          </div>
+          <div id="servicesList" class="row g-4 mt-2"></div>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="container">
+          <div id="statsList" class="row g-4 text-center"></div>
+        </div>
+      </section>
+
+      <section id="about" class="section-block about-section">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+              <div class="section-header text-start">
+                <span class="eyebrow eyebrow-muted" id="aboutEyebrow">About Our Clinic</span>
+                <h2 id="aboutHeading">Thoughtful dentistry built on trust and personalized care.</h2>
+              </div>
+              <p class="lead-text" id="aboutStory">
+                White Pearl Dental began with a simple goal: create a modern clinic where every patient feels heard, cared for, and confident in their treatment plan.
+              </p>
+              <p id="aboutExtra">
+                Our team blends clinical excellence with a calm, patient-first experience so that routine visits and complex care feel comfortable from the very first consultation.
+              </p>
+              <div class="mission-box">
+                <h3 id="missionTitle">Our mission</h3>
+                <p id="missionDescription">To deliver evidence-based dentistry with warmth, clarity, and a commitment to long-term oral wellness.</p>
+              </div>
+              <ul id="certList" class="cert-list list-unstyled"></ul>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="doctor-profile">
+                <div class="doctor-image-wrap">
+                  <img id="doctorImage" src="assets/images/doctor.svg" alt="Doctor portrait placeholder" />
+                </div>
+                <div class="doctor-card">
+                  <div class="doctor-card-header">
+                    <div>
+                      <h3 id="doctorName">Dr. Imtiaz Ali</h3>
+                      <p id="doctorCredentials">BDS, MSD · Cosmetic &amp; Restorative Dentistry</p>
+                    </div>
+                    <span class="doctor-badge" id="doctorRole">Lead Dentist</span>
+                  </div>
+                  <p id="doctorDescription">
+                    Dr. Imtiaz Ali focuses on modern, minimally invasive care that balances aesthetics, comfort, and durability.
+                  </p>
+                  <div class="doctor-meta">
+                    <span id="doctorExperience"><i class="bi bi-award"></i> 12 years in clinical practice</span>
+                    <span id="doctorSpecialization"><i class="bi bi-heart-pulse"></i> Focused on smile design</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block gallery-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="eyebrow eyebrow-muted">Smile Transformations</span>
+            <h2>Results that speak for themselves.</h2>
+          </div>
+          <div id="galleryGrid" class="row g-4 mt-2"></div>
+        </div>
+      </section>
+
+      <section class="section-block testimonials-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="eyebrow eyebrow-muted">Patient Feedback</span>
+            <h2>Families trust White Pearl for gentle, modern dental care.</h2>
+          </div>
+          <div id="testimonialsGrid" class="row g-4 mt-2"></div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section-block pricing-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="eyebrow eyebrow-muted">Simple Pricing</span>
+            <h2>Choose the right level of care for your smile.</h2>
+          </div>
+          <div id="pricingGrid" class="row g-4 mt-2 align-items-stretch"></div>
+        </div>
+      </section>
+
+      <section class="section-block faq-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="eyebrow eyebrow-muted">Frequently Asked Questions</span>
+            <h2>Helpful answers before your visit.</h2>
+          </div>
+          <div id="faqAccordion" class="accordion faq-accordion mt-4"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-block contact-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="eyebrow eyebrow-muted">Contact</span>
+            <h2>Visit our clinic or speak with our team.</h2>
+          </div>
+          <div class="row g-4 mt-2 align-items-stretch">
+            <div class="col-lg-5">
+              <div class="contact-card h-100">
+                <h3 id="contactClinicName">White Pearl Dental Clinic</h3>
+                <ul class="contact-list list-unstyled">
+                  <li id="contactAddress"><i class="bi bi-geo-alt-fill"></i> 245 Harbor Avenue, Suite 210, Seattle, WA 98101</li>
+                  <li id="contactCity"><i class="bi bi-geo-alt-fill"></i> Seattle</li>
+                  <li id="contactPhone"><i class="bi bi-telephone-fill"></i> (206) 555-0148</li>
+                  <li id="contactEmail"><i class="bi bi-envelope-fill"></i> hello@whitepearldental.com</li>
+                </ul>
+                <div class="hours-box">
+                  <h4>Clinic Hours</h4>
+                  <p id="hoursWeekdays">Mon–Fri: 8:00 AM – 6:00 PM</p>
+                  <p id="hoursSaturday">Saturday: 9:00 AM – 2:00 PM</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="map-frame">
+                <iframe
+                  id="mapFrame"
+                  src="https://www.google.com/maps?q=Seattle%20WA&z=12&output=embed"
+                  title="Map to White Pearl Dental Clinic"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-md-4">
+            <a class="navbar-brand d-flex align-items-center" href="#home" aria-label="White Pearl Dental home">
+              <span class="brand-mark">
+                <i class="bi bi-plus-lg"></i>
+              </span>
+              <span class="brand-text">
+                <span class="brand-name" id="footerBrandName">White Pearl</span>
+                <span class="brand-tag" id="footerBrandTag">Dental Clinic</span>
+              </span>
+            </a>
+          </div>
+          <div class="col-md-4 text-center">
+            <ul id="footerNav" class="footer-nav list-unstyled d-flex justify-content-center gap-4 mb-0"></ul>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <div id="socialLinks" class="social-links"></div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p id="footerCopyright">© 2026 White Pearl Dental Clinic. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <p class="modal-kicker">Request a consultation</p>
+              <h2 class="modal-title" id="appointmentModalLabel">Book an Appointment</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="appointmentForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="patientName" class="form-label">Patient name</label>
+                  <input type="text" class="form-control" id="patientName" name="patientName" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="patientPhone" class="form-label">Phone number</label>
+                  <input type="tel" class="form-control" id="patientPhone" name="patientPhone" required />
+                </div>
+                <div class="col-12">
+                  <label for="patientEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="patientEmail" name="patientEmail" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="preferredDate" class="form-label">Preferred date</label>
+                  <input type="date" class="form-control" id="preferredDate" name="preferredDate" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="preferredTime" class="form-label">Preferred time</label>
+                  <input type="time" class="form-control" id="preferredTime" name="preferredTime" required />
+                </div>
+                <div class="col-12">
+                  <label for="serviceType" class="form-label">Service type</label>
+                  <select class="form-select" id="serviceType" name="serviceType" required>
+                    <option value="">Select a service</option>
+                    <option value="General Cleaning">General Cleaning</option>
+                    <option value="Teeth Whitening">Teeth Whitening</option>
+                    <option value="Braces & Aligners">Braces &amp; Aligners</option>
+                    <option value="Root Canal">Root Canal</option>
+                    <option value="Dental Implants">Dental Implants</option>
+                    <option value="Cosmetic Dentistry">Cosmetic Dentistry</option>
+                  </select>
+                </div>
+              </div>
+              <div id="formSuccess" class="success-message" aria-live="polite">
+                Your appointment request has been received. Our team will contact you shortly.
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mt-3">Confirm Appointment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/content.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Doctor portrait placeholder</title>
+  <desc id="desc">Professional dental doctor portrait in a clean clinical style.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#eef7ff"/>
+      <stop offset="100%" stop-color="#d7ecff"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <circle cx="450" cy="270" r="180" fill="#f3d9c8"/>
+  <path d="M290 930c26-180 95-260 160-260s134 80 160 260" fill="#d9eefb"/>
+  <path d="M350 350c0-85 44-160 100-160s100 75 100 160v120H350V350z" fill="#0e3b68"/>
+  <path d="M350 520c28 55 82 80 100 80s72-25 100-80v115H350V520z" fill="#f3d9c8"/>
+  <path d="M382 430c25 22 40 32 68 32 28 0 42-10 68-32" fill="none" stroke="#1e3e58" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="410" cy="350" r="10" fill="#1e3e58"/>
+  <circle cx="490" cy="350" r="10" fill="#1e3e58"/>
+  <path d="M430 410c12 18 28 28 52 28" fill="none" stroke="#d77a6d" stroke-width="12" stroke-linecap="round"/>
+  <rect x="170" y="260" width="120" height="80" rx="34" fill="#d9eefb"/>
+  <rect x="610" y="260" width="120" height="80" rx="34" fill="#d9eefb"/>
+  <rect x="285" y="180" width="325" height="70" rx="35" fill="#d5ebff"/>
+</svg>
